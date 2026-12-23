@@ -51,14 +51,6 @@
       position: relative;
     }
 
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 16px;
-    }
-
     .hero h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: clamp(2.6rem, 11vw, 3.8rem);
@@ -74,25 +66,6 @@
       font-weight: 300;
       color: var(--muted);
       line-height: 1.65;
-    }
-
-    .scroll-hint {
-      position: absolute;
-      bottom: 20px;
-      font-size: 12px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(244, 239, 233, 0.45);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      animation: float 2.4s ease-in-out infinite;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(5px); }
     }
 
     /* Contenitore principale */
@@ -170,14 +143,6 @@
       flex: 0 0 82%;
       aspect-ratio: 4 / 5;
       scroll-snap-align: center;
-    }
-
-    .swipe-label {
-      text-align: center;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(184, 174, 164, 0.65);
     }
 
     /* Griglia a 2 colonne per le coppie */
@@ -273,17 +238,14 @@
 
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
-      .scroll-hint { animation: none; }
     }
   </style>
 </head>
 <body>
 
   <header class="hero">
-    <span class="eyebrow">Per te</span>
     <h1>Per Isadora</h1>
-    <p class="apertura">Ciao Isadora, o forse dovrei dire Miss balcony o poopie-fart Isadora24 voglio dirti un paio di cose</p>
-    <div class="scroll-hint">Scorri ↓</div>
+    <p class="apertura">Ciao Isadora, o forse dovrei dire Miss balcony o poopie-fart Isadora24, vorrei dirti un paio di cose</p>
   </header>
 
   <main>
@@ -295,7 +257,6 @@
         <img class="photo" src="foto2.jpg" alt="2" loading="lazy">
         <img class="photo" src="foto3.jpg" alt="3" loading="lazy">
       </div>
-      <span class="swipe-label">Scorri lateralmente →</span>
     </section>
 
     <p class="didascalia reveal">ti amo tantissimo e faccio fatica a trovare le parole giuste per esprimere quanto la vita sia più bella da quando ho te</p>
@@ -328,57 +289,3 @@
     <section class="single-wrap reveal">
       <img class="photo" src="foto10.jpg" alt="10" loading="lazy">
     </section>
-
-    <footer class="footer-sign reveal">
-      <div class="divider"></div>
-      <p class="firma">always yours Andrea</p>
-    </footer>
-
-  </main>
-
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Chiudi">×</button>
-    <img id="lightboxImg" src="" alt="">
-  </div>
-
-  <script>
-    // Comparsa morbida allo scroll
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Lightbox al tocco su qualsiasi foto
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxClose = document.getElementById('lightboxClose');
-
-    document.querySelectorAll('img.photo').forEach(img => {
-      img.addEventListener('click', () => {
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightbox.classList.add('open');
-        lightbox.setAttribute('aria-hidden', 'false');
-      });
-    });
-
-    function closeLightbox() {
-      lightbox.classList.remove('open');
-      lightbox.setAttribute('aria-hidden', 'true');
-    }
-
-    lightboxClose.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-  </script>
-
-</body>
-</html>
