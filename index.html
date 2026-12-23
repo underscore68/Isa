@@ -41,14 +41,13 @@
 
     /* Apertura a schermo pieno per mobile */
     .hero {
-      min-height: 76svh;
+      min-height: 68svh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
       padding: 40px 24px 28px;
-      position: relative;
     }
 
     .hero h1 {
@@ -74,19 +73,7 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 48px;
-    }
-
-    /* Animazione comparsa morbida */
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.75s ease, transform 0.75s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+      gap: 44px;
     }
 
     /* Didascalie */
@@ -235,10 +222,6 @@
       line-height: 1;
       cursor: pointer;
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
-    }
   </style>
 </head>
 <body>
@@ -251,41 +234,82 @@
   <main>
 
     <!-- Gruppo 1: carosello scorrevole -->
-    <section class="swipe-wrapper reveal">
+    <section class="swipe-wrapper">
       <div class="swipe-row">
         <img class="photo" src="foto1.jpg" alt="1">
-        <img class="photo" src="foto2.jpg" alt="2" loading="lazy">
-        <img class="photo" src="foto3.jpg" alt="3" loading="lazy">
+        <img class="photo" src="foto2.jpg" alt="2">
+        <img class="photo" src="foto3.jpg" alt="3">
       </div>
     </section>
 
-    <p class="didascalia reveal">ti amo tantissimo e faccio fatica a trovare le parole giuste per esprimere quanto la vita sia più bella da quando ho te</p>
+    <p class="didascalia">ti amo tantissimo e faccio fatica a trovare le parole giuste per esprimere quanto la vita sia più bella da quando ho te</p>
 
     <!-- Gruppo 2 -->
-    <section class="pair-grid reveal">
-      <img class="photo" src="foto4.jpg" alt="4" loading="lazy">
-      <img class="photo" src="foto5.jpg" alt="5" loading="lazy">
+    <section class="pair-grid">
+      <img class="photo" src="foto4.jpg" alt="4">
+      <img class="photo" src="foto5.jpg" alt="5">
     </section>
 
-    <p class="didascalia reveal">Anche nei giorni più stupidi e caotici, sei sempre la mia persona preferita da guardare</p>
+    <p class="didascalia">Anche nei giorni più stupidi e caotici, sei sempre la mia persona preferita da guardare</p>
 
     <!-- Gruppo 3 -->
-    <section class="pair-grid reveal">
-      <img class="photo" src="foto6.jpg" alt="6" loading="lazy">
-      <img class="photo" src="foto7.jpg" alt="7" loading="lazy">
+    <section class="pair-grid">
+      <img class="photo" src="foto6.jpg" alt="6">
+      <img class="photo" src="foto7.jpg" alt="7">
     </section>
 
-    <p class="didascalia reveal">ti sosterrò sempre. sei ciò che ho sempre desiderato</p>
+    <p class="didascalia">ti sosterrò sempre. sei ciò che ho sempre desiderato</p>
 
     <!-- Gruppo 4 -->
-    <section class="pair-grid reveal">
-      <img class="photo" src="foto8.jpg" alt="8" loading="lazy">
-      <img class="photo" src="foto9.jpg" alt="9" loading="lazy">
+    <section class="pair-grid">
+      <img class="photo" src="foto8.jpg" alt="8">
+      <img class="photo" src="foto9.jpg" alt="9">
     </section>
 
-    <p class="didascalia reveal">non sceglierei nessun altro al mondo</p>
+    <p class="didascalia">non sceglierei nessun altro al mondo</p>
 
     <!-- Foto finale -->
-    <section class="single-wrap reveal">
-      <img class="photo" src="foto10.jpg" alt="10" loading="lazy">
+    <section class="single-wrap">
+      <img class="photo" src="foto10.jpg" alt="10">
     </section>
+
+    <footer class="footer-sign">
+      <div class="divider"></div>
+      <p class="firma">always yours Andrea</p>
+    </footer>
+
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Chiudi">×</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('img.photo').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  </script>
+
+</body>
+</html>
