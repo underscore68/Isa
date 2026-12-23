@@ -2,85 +2,383 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Per Isadora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #121010;
+      --surface: #1b1818;
+      --ink: #f4efe9;
+      --muted: #b8aea4;
+      --accent: #d9b8a7;
+      --radius: 18px;
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
     }
 
     body {
-      background: #111;
+      background: radial-gradient(circle at top, #1f1a19 0%, var(--bg) 52%);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      min-height: 100svh;
+      overflow-x: hidden;
+      padding-bottom: max(56px, env(safe-area-inset-bottom));
+    }
+
+    /* Apertura a schermo pieno per mobile */
+    .hero {
+      min-height: 76svh;
       display: flex;
       flex-direction: column;
+      justify-content: center;
       align-items: center;
-      gap: 24px;
-      padding: 36px 20px 60px;
-    }
-
-    img {
-      width: 100%;
-      max-width: 900px;
-      height: auto;
-      display: block;
-      border-radius: 4px;
-    }
-
-    .didascalia {
-      color: #f0f0f0;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 18px;
-      line-height: 1.6;
-      max-width: 720px;
       text-align: center;
-      padding: 12px 10px;
+      padding: 40px 24px 28px;
+      position: relative;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.6rem, 11vw, 3.8rem);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1.05;
+      margin-bottom: 22px;
     }
 
     .apertura {
-      font-size: 20px;
-      padding-bottom: 16px;
+      max-width: 340px;
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 20px;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(244, 239, 233, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: float 2.4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* Contenitore principale */
+    main {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    /* Animazione comparsa morbida */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Didascalie */
+    .didascalia {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.45rem, 5.5vw, 1.75rem);
+      font-weight: 400;
+      line-height: 1.42;
+      text-align: center;
+      color: var(--ink);
+      padding: 0 26px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    /* Stile comune immagini */
+    img.photo {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    img.photo:active {
+      transform: scale(0.985);
+    }
+
+    /* Carosello scorrevole col dito (foto 1, 2, 3) */
+    .swipe-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .swipe-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 6px 24px 12px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .swipe-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .swipe-row img.photo {
+      flex: 0 0 82%;
+      aspect-ratio: 4 / 5;
+      scroll-snap-align: center;
+    }
+
+    .swipe-label {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(184, 174, 164, 0.65);
+    }
+
+    /* Griglia a 2 colonne per le coppie */
+    .pair-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 0 16px;
+    }
+
+    .pair-grid img.photo {
+      aspect-ratio: 3 / 4;
+      border-radius: 14px;
+    }
+
+    /* Foto finale protagonista */
+    .single-wrap {
+      padding: 0 20px;
+    }
+
+    .single-wrap img.photo {
+      aspect-ratio: 4 / 5;
+    }
+
+    /* Divisore discreto + Firma */
+    .footer-sign {
+      text-align: center;
+      padding: 20px 24px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .divider {
+      width: 44px;
+      height: 1px;
+      background: rgba(217, 184, 167, 0.45);
     }
 
     .firma {
-      color: #d4d4d4;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 19px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
       font-style: italic;
-      text-align: center;
-      padding-top: 20px;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    /* Lightbox a schermo intero */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 8, 8, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 100;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 88svh;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: max(18px, env(safe-area-inset-top));
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .scroll-hint { animation: none; }
     }
   </style>
 </head>
 <body>
 
-  <p class="didascalia apertura">Ciao Isadora, o forse dovrei dire Miss balcony o poopie-fart Isadora24 voglio dirti un paio di cose</p>
+  <header class="hero">
+    <span class="eyebrow">Per te</span>
+    <h1>Per Isadora</h1>
+    <p class="apertura">Ciao Isadora, o forse dovrei dire Miss balcony o poopie-fart Isadora24 voglio dirti un paio di cose</p>
+    <div class="scroll-hint">Scorri ↓</div>
+  </header>
 
-  <img src="foto1.jpg" alt="1">
-  <img src="foto2.jpg" alt="2">
-  <img src="foto3.jpg" alt="3">
+  <main>
 
-  <p class="didascalia">ti amo tantissimo e faccio fatica a trovare le parole giuste per esprimere quanto la vita sia più bella da quando ho te</p>
+    <!-- Gruppo 1: carosello scorrevole -->
+    <section class="swipe-wrapper reveal">
+      <div class="swipe-row">
+        <img class="photo" src="foto1.jpg" alt="1">
+        <img class="photo" src="foto2.jpg" alt="2" loading="lazy">
+        <img class="photo" src="foto3.jpg" alt="3" loading="lazy">
+      </div>
+      <span class="swipe-label">Scorri lateralmente →</span>
+    </section>
 
-  <img src="foto4.jpg" alt="4">
-  <img src="foto5.jpg" alt="5">
+    <p class="didascalia reveal">ti amo tantissimo e faccio fatica a trovare le parole giuste per esprimere quanto la vita sia più bella da quando ho te</p>
 
-  <p class="didascalia">Anche nei giorni più stupidi e caotici, sei sempre la mia persona preferita da guardare</p>
+    <!-- Gruppo 2 -->
+    <section class="pair-grid reveal">
+      <img class="photo" src="foto4.jpg" alt="4" loading="lazy">
+      <img class="photo" src="foto5.jpg" alt="5" loading="lazy">
+    </section>
 
-  <img src="foto6.jpg" alt="6">
-  <img src="foto7.jpg" alt="7">
+    <p class="didascalia reveal">Anche nei giorni più stupidi e caotici, sei sempre la mia persona preferita da guardare</p>
 
-  <p class="didascalia">ti sosterrò sempre. sei ciò che ho sempre desiderato</p>
+    <!-- Gruppo 3 -->
+    <section class="pair-grid reveal">
+      <img class="photo" src="foto6.jpg" alt="6" loading="lazy">
+      <img class="photo" src="foto7.jpg" alt="7" loading="lazy">
+    </section>
 
-  <img src="foto8.jpg" alt="8">
-  <img src="foto9.jpg" alt="9">
+    <p class="didascalia reveal">ti sosterrò sempre. sei ciò che ho sempre desiderato</p>
 
-  <p class="didascalia">non sceglierei nessun altro al mondo</p>
+    <!-- Gruppo 4 -->
+    <section class="pair-grid reveal">
+      <img class="photo" src="foto8.jpg" alt="8" loading="lazy">
+      <img class="photo" src="foto9.jpg" alt="9" loading="lazy">
+    </section>
 
-  <img src="foto10.jpg" alt="10">
+    <p class="didascalia reveal">non sceglierei nessun altro al mondo</p>
 
-  <p class="firma">always yours Andrea</p>
+    <!-- Foto finale -->
+    <section class="single-wrap reveal">
+      <img class="photo" src="foto10.jpg" alt="10" loading="lazy">
+    </section>
+
+    <footer class="footer-sign reveal">
+      <div class="divider"></div>
+      <p class="firma">always yours Andrea</p>
+    </footer>
+
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Chiudi">×</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <script>
+    // Comparsa morbida allo scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Lightbox al tocco su qualsiasi foto
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('img.photo').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  </script>
 
 </body>
 </html>
